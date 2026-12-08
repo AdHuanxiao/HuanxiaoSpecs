@@ -1,10 +1,13 @@
-# HuanxiaoSpecs
+# 欢效 iOS SDK
 
-欢效 iOS SDK 官方 CocoaPods Specs 源。该仓库保存版本索引，SDK 二进制由 [huanxiao_ios_sdk](https://github.com/AdHuanxiao/huanxiao_ios_sdk) 对应的 Git tag 提供。
+本文介绍欢效 iOS SDK 的 CocoaPods 安装方式，支持直接接入及通过聚合平台接入。
 
-## 媒体接入
+- 当前版本：`1.6.261207`
+- 系统要求：iOS 13.0 及以上
 
-在 App 的 Podfile 中加入以下配置，将 `YourApp` 替换为实际 target 名称。欢效源放在公共源前，保留公共源以下载第三方平台依赖。
+## 直接接入
+
+将以下配置添加到项目的 `Podfile`，并将 `YourApp` 替换为 App 的实际 Target 名称。已有 Podfile 的项目，将两行 `source` 添加到文件顶部，将 SDK 依赖添加到对应的 Target 中。
 
 ```ruby
 source 'https://github.com/AdHuanxiao/HuanxiaoSpecs.git'
@@ -16,45 +19,43 @@ target 'YourApp' do
   use_frameworks! :linkage => :static
 
   pod 'HuanxiaoSDK', '1.6.261207'
-
-  # 按需开启对应平台适配器；会自动依赖 Core 和该平台 SDK。
-  # pod 'HuanxiaoSDK/TakuAdapterSDK', '1.6.261207'
-  # pod 'HuanxiaoSDK/GromoreAdapterSDK', '1.6.261207'
-  # pod 'HuanxiaoSDK/AwmAdapterSDK', '1.6.261207'
-  # pod 'HuanxiaoSDK/HemuAdapterSDK', '1.6.261207'
 end
 ```
 
-首次安装：
+在 `Podfile` 所在目录执行：
 
-```sh
+```bash
 pod install --repo-update
 ```
 
-安装后打开 App 的 `.xcworkspace`。日常构建保留并提交 `Podfile.lock`，执行 `pod install`。
+安装完成后，使用生成的 `.xcworkspace` 文件打开项目。
 
-升级时修改所用 HuanxiaoSDK Pod 的版本约束，再执行 `pod update HuanxiaoSDK`。从 `:path` 或 `:git` 接入迁移时，统一替换所有 HuanxiaoSDK subspec 的来源；不要同时手动集成同名 Framework。
+## 聚合平台接入
 
-`1.6.261207` 索引与 SDK 仓库同名 tag 的 podspec 完全一致。该版本的第三方平台依赖没有固定版本，媒体应保留自己的 `Podfile.lock`；后续升级第三方 SDK 时需要重新确认兼容性。
+如通过聚合平台接入，将上述 `pod 'HuanxiaoSDK', '1.6.261207'` 替换为对应平台的依赖即可。
 
-## 发布新版本
+| 聚合平台 | Podfile 配置 |
+| --- | --- |
+| Taku / TopOn | `pod 'HuanxiaoSDK/TakuAdapterSDK', '1.6.261207'` |
+| 穿山甲 GroMore | `pod 'HuanxiaoSDK/GromoreAdapterSDK', '1.6.261207'` |
+| ToBid | `pod 'HuanxiaoSDK/AwmAdapterSDK', '1.6.261207'` |
+| 河木 | `pod 'HuanxiaoSDK/HemuAdapterSDK', '1.6.261207'` |
 
-1. 在 SDK 源工程中更新版本并打包，提交到 SDK 发布仓库。
-2. 创建与 podspec 版本一致的新 tag，并先将提交和 tag 推送到 GitHub。
-3. 首次在发布者电脑注册 Specs 源：
+适配器会自动安装欢效核心 SDK 及对应平台 SDK，无需再单独添加欢效核心依赖。接入多个平台时，可添加多行对应的适配器配置，并保持欢效 SDK 与各适配器的版本一致。
 
-   ```sh
-   pod repo add huanxiao-specs https://github.com/AdHuanxiao/HuanxiaoSpecs.git
-   ```
+完成依赖安装后，还需按照所用聚合平台的接入文档完成初始化和广告位配置。
 
-4. 确认待发布 podspec 与远端对应 tag 一致，再发布索引：
+## 升级 SDK
 
-   ```sh
-   pod repo push huanxiao-specs /path/to/HuanxiaoSDK.podspec \
-     --sources=https://github.com/AdHuanxiao/HuanxiaoSpecs.git,https://cdn.cocoapods.org/ \
-     --allow-warnings --skip-tests --no-overwrite
-   ```
+将 Podfile 中使用的欢效 SDK 及适配器版本号统一更新为目标版本，然后执行：
 
-`--allow-warnings` 用于兼容现有 podspec 的 description 长度警告；发布前仍需检查其他警告并解决实际问题。
+```bash
+pod update HuanxiaoSDK
+```
 
-发布者需要仓库写入权限，媒体只需公开读取权限。已有 tag 和已发布索引保持不变；有修复时递增版本重新发布。
+## 接入注意事项
+
+- 保持欢效源在公共源之前。公共源用于安装适配器所依赖的第三方平台 SDK，以及项目中的其他公共 Pod。
+- 从手动集成切换到 CocoaPods 时，请移除项目中手动添加的欢效 SDK 及适配器 Framework，避免重复引用。
+- 从本地 `:path` 或 Git `:git` 方式切换时，请统一替换所有欢效 SDK 及适配器依赖的来源。
+- 将 `Podfile.lock` 纳入版本管理。日常安装使用 `pod install`，需要升级 SDK 时再执行上述升级命令。
