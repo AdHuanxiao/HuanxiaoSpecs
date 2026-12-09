@@ -2,7 +2,7 @@
 
 本文介绍欢效 iOS SDK 的 CocoaPods 安装方式，支持直接接入及通过聚合平台接入。
 
-- 当前版本：`1.6.261207`
+- 当前版本：`1.6.261209`
 - 系统要求：iOS 13.0 及以上
 
 ## 直接接入
@@ -18,7 +18,7 @@ platform :ios, '13.0'
 target 'YourApp' do
   use_frameworks! :linkage => :static
 
-  pod 'HuanxiaoSDK', '1.6.261207'
+  pod 'HuanxiaoSDK', '1.6.261209'
 end
 ```
 
@@ -32,14 +32,14 @@ pod install --repo-update
 
 ## 聚合平台接入
 
-如通过聚合平台接入，将上述 `pod 'HuanxiaoSDK', '1.6.261207'` 替换为对应平台的依赖即可。
+如通过聚合平台接入，将上述 `pod 'HuanxiaoSDK', '1.6.261209'` 替换为对应平台的依赖即可。
 
 | 聚合平台 | Podfile 配置 |
 | --- | --- |
-| Taku / TopOn | `pod 'HuanxiaoSDK/TakuAdapterSDK', '1.6.261207'` |
-| 穿山甲 GroMore | `pod 'HuanxiaoSDK/GromoreAdapterSDK', '1.6.261207'` |
-| ToBid | `pod 'HuanxiaoSDK/AwmAdapterSDK', '1.6.261207'` |
-| 河木 | `pod 'HuanxiaoSDK/HemuAdapterSDK', '1.6.261207'` |
+| Taku / TopOn | `pod 'HuanxiaoSDK/TakuAdapterSDK', '1.6.261209'` |
+| 穿山甲 GroMore | `pod 'HuanxiaoSDK/GromoreAdapterSDK', '1.6.261209'` |
+| ToBid | `pod 'HuanxiaoSDK/AwmAdapterSDK', '1.6.261209'` |
+| 河木 | `pod 'HuanxiaoSDK/HemuAdapterSDK', '1.6.261209'` |
 
 适配器会自动安装欢效核心 SDK 及对应平台 SDK，无需再单独添加欢效核心依赖。接入多个平台时，可添加多行对应的适配器配置，并保持欢效 SDK 与各适配器的版本一致。
 
